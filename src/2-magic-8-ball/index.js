@@ -29,3 +29,24 @@ TODO:
   - [ ] generates a random fortune from the fortunes array
   - [ ] shows the fortune in the answer element
 */
+
+
+// Select button to make it interactive
+const button = document.querySelector('#ask-btn');
+const eight = document.querySelector('#eight');
+const answer = document.querySelector('#answer');
+
+button.addEventListener('click', () => {
+  // hide the 8
+  eight.style.display = 'none';
+
+  // pick a random index of a fortune
+  const random = Math.floor(Math.random() * fortunes.length);
+  // get one fortune 
+  const fortune = fortunes[random];
+
+  // put the one fortune text to the answer element
+  answer.textContent = fortune;
+  // shows the answer
+  answer.style.display = 'block';
+})

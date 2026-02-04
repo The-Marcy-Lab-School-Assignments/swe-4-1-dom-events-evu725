@@ -36,6 +36,11 @@ But an error is thrown.
 3. What can be done to fix it?
 
 **Your Answer:**
+1. JavaScript cannot find or use an HTML element, such as a button, because it tries to access the element before it exists on the page.
+
+2. This error happens because the `<script>` tag is in the `<head>`, which causes the browser to run the JavaScript before the HTML in the `<body>` has fully loaded. 
+
+3. To fix this, move the `<script>` tag to the bottom of the `<body>` so that the HTML can load first and allow JavaScript to access all the elements.
 
 ## Question 2: event.target vs event.currentTarget
 
@@ -60,6 +65,7 @@ div.addEventListener('click', (event) => {
 When a user clicks the button, both `event.target` and `event.currentTarget` are logged. Explain what each property represents in this scenario and why they might be different.
 
 **Your Answer:**
+`event.target` refers to the element that was clicked, while `event.currentTarget` refers to the element that the event listener is attached to the div handling that event. They are different because of event bubbling, which means when an element inside another element, the click first happens on the inner element and then bubbles up to its parent elements.
 
 ## Question 3: Creating Elements Dynamically
 
@@ -95,7 +101,7 @@ document.body.append(productCard);
 However, when the page loads and the code is executed, the user isn't able to see the image, product name or product price. What is the issue with this code?
 
 **Your Answer:**
-
+The JavaScript code is missing appending the child elements to the productCard. To fix this, you can do: `productCard.append(productImage, productName, productPrice)`.
 
 ## Question 4: Event Delegation and event.target.closest()
 
@@ -135,6 +141,9 @@ todoList.addEventListener('click', (event) => {
 2. Explain what the `event.target.closest('li')` method does and why it is essential to this approach.
 
 **Your Answer:**
+1. This approach is called event delegation. The alternative is to put separate event listeners to each `<li>` element individually. 
+
+2. The `event.target.closest('li')` method finds the closest `<li>` element up in the DOM tree where the click happened. This allows the JavaScript code to know which list item needs to update.
 
 ## Question 5: NodeList
 
@@ -144,3 +153,6 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 2. What is the difference between a `NodeList` and an array? Why is it important to know this difference?
 
 **Your Answer:**
+1. The `querySelectorAll()` returns a list of matching elements  and `querySelector()` returns the first matching element. For example, if you have multiple div elements with the same class and want to update them all at once, this is a use case for `querySelectorAll()`.
+
+2. `NodeList` is a collection of DOM nodes from the HTML documents. An array is a list of values or objects that can be accessed and manipulated. Both of these hold collections of items, but arrays have methods like `map`, `filter`, and `reduce`, while NodeLists do not, except for forEach. It is important because you cannot use the array methods on a `NodeList`, so may need to convert it to an array to manipulate its elements.
